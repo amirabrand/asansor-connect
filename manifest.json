@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "AsansoR Connect",
+  "version": "1.3.0",
+  "description": "اتصال امن و پرسرعت AsansoR — پروکسی مستقیم داخل مرورگر کروم، بدون نصب برنامه اضافه",
+  "permissions": [
+    "proxy",
+    "storage",
+    "webRequest",
+    "webRequestAuthProvider"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AsansoR Connect"
+  },
+  "minimum_chrome_version": "108"
+}
