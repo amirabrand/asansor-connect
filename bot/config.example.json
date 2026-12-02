@@ -1,0 +1,16 @@
+{
+  "bot_token": "123456789:PASTE-YOUR-TOKEN-FROM-@BotFather",
+  "admin_ids": [123456789],
+  "oxapay_api_key": "PASTE-YOUR-OXAPAY-MERCHANT-KEY",
+  "panel_url": "https://your-panel.example.com/api",
+  "panel_username": "admin",
+  "panel_password": "PASTE-YOUR-PANEL-PASSWORD",
+  "squad_uuid": "00000000-0000-0000-0000-000000000000",
+  "default_usd_rate": 265000,
+  "brand_name": "AsansoR",
+  "referral_percent": 20,
+  "chrome_ext_url": "https://abaronline.ir/shop/files/asansor-connect.zip",
+  "proxy_domain": "us.asansor.online",
+  "proxy_port": 8446,
+  "site_url": "https://abaronline.ir"
+}

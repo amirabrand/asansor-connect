@@ -1,0 +1,16 @@
+[Unit]
+Description=AbarOnline Telegram Sales Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/abaronline-bot
+ExecStart=/opt/abaronline-bot/venv/bin/python bot.py
+Restart=always
+RestartSec=8
+Environment=PYTHONUNBUFFERED=1
+Environment=TZ=Asia/Tehran
+
+[Install]
+WantedBy=multi-user.target

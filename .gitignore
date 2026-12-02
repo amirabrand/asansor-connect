@@ -1,0 +1,12 @@
+# secrets & runtime data — never commit
+bot/config.json
+bot/data/
+bot/data/bot.db
+bot/data/bot.log
+bot/bot.log
+__pycache__/
+*.pyc
+*.db
+*.log
+venv/
+.env
