@@ -1,12 +1,15 @@
-// AsansoR Connect — popup logic (v1.3)
-// v1.3: set/get are promise-based and SURFACE chrome.runtime.lastError and
-// levelOfControl to the user (who locked the proxy: policy / another
-// extension / nobody), plus one automatic re-apply when the read-back shows
-// the setting did not stick.
+// AsansoR Connect — popup logic (v1.4)
+// v1.3: promise-based proxy set/get with lastError + levelOfControl surfaced
+// to the user, plus one automatic re-apply when the read-back shows the
+// setting did not stick.
+// v1.4: update check against the shop server (reached directly, *.ir is
+// bypassed by the proxy rules, so the banner works even while connected).
 const HOST = 'us.asansor.online';
 const PORT = 8446;
 const EXIT_IP = '23.95.132.39';
 const BOT_URL = 'https://t.me/asansorvpn_bot';
+const EXT_VERSION = '1.4.0';
+const UPDATE_CHECK_URL = 'https://abaronline.ir/shop/files/asansor-connect-version.json';
 
 const DEFAULTS_POPUP = {
   connected: false, method: 'direct', username: '', password: '', localPort: 10808, subUrl: '',
@@ -227,6 +230,35 @@ function storageGet() {
   return new Promise((res) => chrome.storage.local.get(DEFAULTS_POPUP, res));
 }
 
+// ---------- update check (silent, once per popup open) ----------
+let updChecked = false;
+
+function newerVersion(remote, local) {
+  const a = String(remote || '').split('.').map((n) => parseInt(n, 10) || 0);
+  const b = String(local || '').split('.').map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const d = (a[i] || 0) - (b[i] || 0);
+    if (d) return d > 0;
+  }
+  return false;
+}
+
+async function checkUpdate() {
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 6000);
+    const r = await fetch(UPDATE_CHECK_URL, { signal: ctl.signal, cache: 'no-store' });
+    clearTimeout(timer);
+    const j = await r.json();
+    if (j && newerVersion(j.version, EXT_VERSION)) {
+      const a = $('updLink');
+      if (a) a.href = j.url || BOT_URL;
+      const b = $('updBanner');
+      if (b) b.classList.remove('hidden');
+    }
+  } catch (e) { /* offline / file missing — stay silent */ }
+}
+
 // ---------- connectivity probe (fetch goes through the browser proxy) ----------
 let probing = false;
 
@@ -333,6 +365,7 @@ function refresh() {
 
     // silent live-check when opening an already-connected popup
     if (connected) probe(true);
+    if (!updChecked) { updChecked = true; checkUpdate(); }
   });
 }
 
