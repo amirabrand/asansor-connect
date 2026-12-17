@@ -18,5 +18,8 @@
     "default_popup": "popup.html",
     "default_title": "AsansoR Connect"
   },
+  "icons": {
+    "128": "icons/icon128.png"
+  },
   "minimum_chrome_version": "108"
 }

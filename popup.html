@@ -7,6 +7,7 @@
 </head>
 <body>
 <header>
+  <img src="icons/icon128.png" alt="AsansoR">
   <div class="brand">
     <h1>AsansoR <span>Connect</span></h1>
     <p>اینترنت آزاد، پرسرعت و پایدار</p>
@@ -17,6 +18,7 @@
 <section class="card status">
   <div class="row"><span>وضعیت اتصال</span><b id="connState">—</b></div>
   <div id="sysWarn" class="hidden warn">⚠️ یک پروکسی سیستمی دیگر (مثلاً v2rayN یا Hiddify) فعال است؛ برای اینکه اکستنشن درست کار کند آن را خاموش یا حالت System Proxy را بردارید.</div>
+  <div id="updBanner" class="hidden upd">🎉 نسخه جدید اکستنشن موجود است — <a id="updLink" target="_blank" href="#">دانلود نسخه جدید</a></div>
   <button id="btnToggle" class="primary">اتصال</button>
   <div id="probeLine" class="probe" dir="rtl"></div>
   <button id="btnTest" class="ghost">🔌 تست اتصال</button>
@@ -55,6 +57,7 @@
 
 <footer>
   <a href="https://t.me/asansorvpn_bot" target="_blank">پشتیبانی: @asansorvpn_bot</a>
+  <span class="ver" dir="ltr">v1.4.0</span>
 </footer>
 <script src="popup.js"></script>
 </body>
