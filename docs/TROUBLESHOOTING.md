@@ -70,7 +70,7 @@ ss -tlnp | grep -E '8446|18446'   # 8446=realm ، 18446=sshd (tunnel معکوس)
 systemctl restart gost-proxy remna-tunnel
 ```
 
-بعد از چند ثانیه، از سرور ایران تست کنید که لوله واقعاً数据 می‌رساند (نه فقط TCP باز است):
+بعد از چند ثانیه، از سرور ایران تست کنید که لوله واقعاً داده می‌رساند (نه فقط TCP باز است):
 
 ```bash
 curl -sS --max-time 10 -x https://USER:PASS@127.0.0.1:8446 https://api.ipify.org
